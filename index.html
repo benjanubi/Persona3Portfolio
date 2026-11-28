@@ -203,6 +203,76 @@
       <span class="sound-toggle__text">Sound off</span>
     </button>
 
+    <!-- Reproductor de música -->
+    <aside class="music-player" id="music-player" aria-label="Reproductor de música">
+      <div class="music-player__top">
+        <span class="music-player__badge" aria-hidden="true">
+          <span class="music-player__eq">
+            <i></i><i></i><i></i>
+          </span>
+          <span>BGM</span>
+        </span>
+        <p class="music-player__title" data-player-title title="Cargando música...">Cargando música...</p>
+        <span class="music-player__count" data-player-count aria-hidden="true">00/00</span>
+
+        <div class="music-player__vol">
+          <button class="music-player__mute" type="button" data-player-mute aria-pressed="false" aria-label="Silenciar música">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5v5h3.4L12 18V6L7.4 9.5H4z" fill="currentColor" stroke="none"/>
+              <path class="music-player__vol-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path class="music-player__vol-slash" d="M15.5 9.5l5 5m0-5l-5 5"/>
+            </svg>
+          </button>
+          <input
+            class="music-player__range music-player__volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.7"
+            data-player-volume
+            aria-label="Volumen de la música">
+        </div>
+      </div>
+
+      <div class="music-player__bottom">
+        <div class="music-player__controls">
+          <button class="music-player__btn" type="button" data-player-prev aria-label="Canción anterior" title="Anterior">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2.4v12H6zm3.8 6 8.7 6V6z"/>
+            </svg>
+          </button>
+          <button class="music-player__btn music-player__btn--play" type="button" data-player-toggle aria-label="Reproducir música" title="Reproducir">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 5.5v13l11-6.5z"/>
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5.5h3.8v13H7zm6.2 0H17v13h-3.8z"/>
+            </svg>
+          </button>
+          <button class="music-player__btn" type="button" data-player-next aria-label="Siguiente canción" title="Siguiente">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.6 6H18v12h-2.4zm-1.4 6L5.5 18V6z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-player__timeline">
+          <span class="music-player__time" data-player-current>0:00</span>
+          <input
+            class="music-player__range music-player__seek"
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value="0"
+            data-player-seek
+            aria-label="Progreso de la canción">
+          <span class="music-player__time" data-player-duration>0:00</span>
+        </div>
+      </div>
+    </aside>
+
     <noscript>
       <p class="noscript">Activa JavaScript para navegar el menú y ver la transición.</p>
     </noscript>
